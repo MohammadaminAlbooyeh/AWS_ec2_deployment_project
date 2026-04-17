@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { logout } from './apiClient';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Cpu, Fingerprint, ScanEye, Zap } from 'lucide-react';
 import Login from './Login';
@@ -16,7 +17,7 @@ function LandingPage() {
         className="w-full lg:w-[35%] bg-white rounded-r-[100px] lg:rounded-r-[150px] p-12 lg:p-20 flex flex-col justify-center relative z-10"
       >
         <div className="mb-12">
-          <h1 className="text-7xl lg:text-8xl font-black text-[#1a3edb] tracking-tighter leading-none mb-4">
+          <h1 className="text-7xl lg:text-8xl font-black text-[#1a3edb] tracking-tighter leading-none mb-4 -ml-8 lg:-ml-12">
             SECURE
           </h1>
         </div>
@@ -65,6 +66,7 @@ function LandingPage() {
 function App() {
   return (
     <Router>
+      <Header />
       <div className="selection:bg-blue-200">
         <Routes>
           <Route path="/login" element={<Login />} />
@@ -73,6 +75,30 @@ function App() {
         </Routes>
       </div>
     </Router>
+  );
+}
+
+function Header() {
+  const navigate = useNavigate();
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (e) {
+      console.warn('Logout failed', e);
+    } finally {
+      navigate('/');
+    }
+  };
+
+  return (
+    <div className="absolute top-4 right-6 z-50">
+      <button
+        onClick={handleLogout}
+        className="px-4 py-2 bg-white text-[#1a3edb] rounded-full shadow hover:opacity-90"
+      >
+        Logout
+      </button>
+    </div>
   );
 }
 

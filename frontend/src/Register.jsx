@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { register } from './apiClient';
 import { UserPlus, Mail, Lock, Loader2, AlertCircle, CheckCircle2, User, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Register = () => {
+    const navigate = useNavigate();
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [email, setEmail] = useState('');
@@ -17,20 +18,16 @@ const Register = () => {
         setStatus({ type: '', message: '' });
 
         try {
-            await axios.post('http://127.0.0.1:8000/register', {
-                username,
-                password,
-                email
-            });
-            setStatus({ type: 'success', message: 'Registration successful! You can now log in.' });
-            
+            // Register and auto-login
+            await register(username, password, email, true);
+            setStatus({ type: 'success', message: 'Registration successful! Redirecting...' });
             setTimeout(() => {
-                window.location.href = '/login';
-            }, 2000);
+                navigate('/');
+            }, 1200);
         } catch (error) {
             setStatus({ 
                 type: 'error', 
-                message: error.response?.data?.detail || 'Registration failed. Please try again.' 
+                message: error.message || 'Registration failed. Please try again.' 
             });
         } finally {
             setIsLoading(false);

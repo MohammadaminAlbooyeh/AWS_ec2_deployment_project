@@ -5,3 +5,10 @@ passlib[bcrypt]
 python-multipart
 pydantic
 pydantic-settings
+sqlmodel
+psycopg[binary]
+alembic
+slowapi
+pytest
+pytest-asyncio
+httpx

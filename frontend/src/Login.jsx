@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { login } from './apiClient';
 import { Mail, Lock, LogIn, Loader2, AlertCircle, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Login = () => {
+    const navigate = useNavigate();
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -15,22 +16,16 @@ const Login = () => {
         setIsLoading(true);
         setStatus({ type: '', message: '' });
 
-        const formData = new FormData();
-        formData.append('username', username);
-        formData.append('password', password);
-
         try {
-            const response = await axios.post('http://127.0.0.1:8000/token', formData);
-            localStorage.setItem('token', response.data.access_token);
+            await login(username, password);
             setStatus({ type: 'success', message: 'Logged in successfully! Redirecting...' });
-            
             setTimeout(() => {
-                window.location.href = '/';
+                navigate('/');
             }, 1500);
         } catch (error) {
             setStatus({ 
                 type: 'error', 
-                message: error.response?.data?.detail || 'Invalid username or password' 
+                message: error.message || 'Invalid username or password' 
             });
         } finally {
             setIsLoading(false);
