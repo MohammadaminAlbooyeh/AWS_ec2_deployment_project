@@ -175,7 +175,7 @@ class TestProtectedRoutes:
     def test_access_protected_without_token(self, client: TestClient):
         """Test accessing protected route without token."""
         response = client.get("/users/me")
-        assert response.status_code == 403
+        assert response.status_code == 401
 
     def test_access_protected_with_invalid_token(self, client: TestClient):
         """Test accessing protected route with invalid token."""

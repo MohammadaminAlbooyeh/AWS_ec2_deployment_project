@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings
+from pydantic import field_validator
 from typing import Optional
 
 
@@ -32,6 +33,13 @@ class Settings(BaseSettings):
 
 	# Debug mode
 	DEBUG: bool = True
+
+	@field_validator("SECURE_COOKIES", "DEBUG", mode="before")
+	@classmethod
+	def parse_bool(cls, v):
+		if isinstance(v, str):
+			return v.lower() not in ("false", "0", "no", "off", "")
+		return bool(v)
 
 	class Config:
 		env_file = ".env"
